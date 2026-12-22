@@ -1,7 +1,3 @@
--- PostgreSQL | Учебная схема bi_practicum
--- Исходная логика сохранена. Расходы повторяются в строках одного канала за день.
--- Для итоговых расходов используйте pa_costs до соединения.
-
 WITH ses_or AS (
     SELECT
         CAST(COALESCE(ord.event_dt, ses.session_start) AS date) AS event_dt,
