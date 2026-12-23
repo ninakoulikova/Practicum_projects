@@ -1,5 +1,3 @@
--- PostgreSQL. Реконструкция учебной витрины по скриншотам кейса.
--- Период относится к релизу игры. Верхняя граница не включается.
 WITH games_base AS (
     SELECT game_id, release_date, title, platform, developers,
            publishers, genres, supported_languages
@@ -31,8 +29,6 @@ SELECT
     p.nickname,
     p.country
 FROM games_base AS g
--- Несколько цен, игроков и наград дают все сочетания внутри игры.
--- Для статистики цен используйте отдельную выборку prices.sql.
 LEFT JOIN prices AS pr ON pr.game_id = g.game_id
 LEFT JOIN players_games AS pg ON pg.game_id = g.game_id
 LEFT JOIN players AS p ON p.player_id = pg.player_id
